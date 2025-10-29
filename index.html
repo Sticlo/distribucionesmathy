@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribuciones Mathy - Tu Distribuidor de Confianza</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imagenes/logo-mathy.png" alt="Distribuciones Mathy" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                         style="height: 40px; width: auto; object-fit: contain;">
+                    <div class="logo-fallback" style="display: none;">
+                        <i class="fas fa-tools"></i>
+                        <span>Distribuciones Mathy</span>
+                    </div>
+                </div>
+                
+                <nav class="nav">
+                    <ul class="nav-menu">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Buscar productos...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <button class="admin-btn" id="adminBtn" title="Panel de Administración">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Encuentra Todo lo que Necesitas para tus Proyectos</h1>
+            <p>Distribución de herramientas de calidad, materiales duraderos y el mejor servicio para profesionales y aficionados</p>
+            <button class="btn-primary" onclick="scrollToSection('productos')">Ver Productos</button>
+        </div>
+        <div class="hero-image">
+            <div class="hero-placeholder">
+                <i class="fas fa-hammer"></i>
+                <span>Distribuciones Profesionales</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="categories" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="herramientas">
+                    <div class="category-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Herramientas</h3>
+                    <p>Eléctricas y manuales</p>
+                </div>
+                
+                <div class="category-card" data-category="materiales">
+                    <div class="category-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3>Materiales</h3>
+                    <p>Construcción y acabados</p>
+                </div>
+                
+                <div class="category-card" data-category="jardin">
+                    <div class="category-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Jardín</h3>
+                    <p>Equipos y accesorios</p>
+                </div>
+                
+                <div class="category-card" data-category="pintura">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>Pintura</h3>
+                    <p>Pinturas y brochas</p>
+                </div>
+                
+                <div class="category-card" data-category="electrico">
+                    <div class="category-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Eléctrico</h3>
+                    <p>Cables y accesorios</p>
+                </div>
+                
+                <div class="category-card" data-category="plomeria">
+                    <div class="category-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <h3>Plomería</h3>
+                    <p>Tuberías y conexiones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="categoryFilter">Categoría:</label>
+                    <select id="categoryFilter">
+                        <option value="">Todas las categorías</option>
+                        <option value="herramientas">Herramientas</option>
+                        <option value="materiales">Materiales</option>
+                        <option value="jardin">Jardín</option>
+                        <option value="pintura">Pintura</option>
+                        <option value="electrico">Eléctrico</option>
+                        <option value="plomeria">Plomería</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="priceFilter">Precio:</label>
+                    <select id="priceFilter">
+                        <option value="">Todos los precios</option>
+                        <option value="0-50">$0 - $50</option>
+                        <option value="50-100">$50 - $100</option>
+                        <option value="100-200">$100 - $200</option>
+                        <option value="200+">$200+</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortFilter">Ordenar por:</label>
+                    <select id="sortFilter">
+                        <option value="name">Nombre</option>
+                        <option value="price-low">Precio: Menor a Mayor</option>
+                        <option value="price-high">Precio: Mayor a Menor</option>
+                        <option value="rating">Mejor Calificación</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+            
+            <div class="load-more">
+                <button class="btn-secondary" id="loadMoreBtn">Cargar Más Productos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenido del producto se carga dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrito Lateral -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Items del carrito se cargan dinámicamente -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="btn-primary checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Panel de Administración -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2><i class="fas fa-tools"></i> Panel de Administración</h2>
+                <button class="close-admin" id="closeAdmin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="productos">
+                    <i class="fas fa-boxes"></i> Gestionar Productos
+                </button>
+                <button class="tab-btn" data-tab="agregar">
+                    <i class="fas fa-plus"></i> Agregar Producto
+                </button>
+                <button class="tab-btn" data-tab="calificaciones">
+                    <i class="fas fa-star"></i> Gestionar Calificaciones
+                </button>
+                <button class="tab-btn" data-tab="estadisticas">
+                    <i class="fas fa-chart-bar"></i> Estadísticas
+                </button>
+            </div>
+
+            <!-- Tab: Gestionar Productos -->
+            <div class="tab-content active" id="tab-productos">
+                <div class="admin-filters">
+                    <input type="text" id="adminSearchInput" placeholder="Buscar productos para editar...">
+                    <select id="adminCategoryFilter">
+                        <option value="">Todas las categorías</option>
+                        <option value="herramientas">Herramientas</option>
+                        <option value="materiales">Materiales</option>
+                        <option value="jardin">Jardín</option>
+                        <option value="pintura">Pintura</option>
+                        <option value="electrico">Eléctrico</option>
+                        <option value="plomeria">Plomería</option>
+                    </select>
+                </div>
+                
+                <div class="products-table-container">
+                    <table class="products-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Rating</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Los productos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Agregar Producto -->
+            <div class="tab-content" id="tab-agregar">
+                <form class="product-form" id="productForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="productName">Nombre del Producto *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCategory">Categoría *</label>
+                            <select id="productCategory" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="herramientas">Herramientas</option>
+                                <option value="materiales">Materiales</option>
+                                <option value="jardin">Jardín</option>
+                                <option value="pintura">Pintura</option>
+                                <option value="electrico">Eléctrico</option>
+                                <option value="plomeria">Plomería</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice">Precio *</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productStock">Stock *</label>
+                            <input type="number" id="productStock" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productRating">Calificación (Estrellas)</label>
+                            <select id="productRating" step="0.1" min="0" max="5">
+                                <option value="1.0">⭐ 1.0 - Muy malo</option>
+                                <option value="1.5">⭐ 1.5 - Malo</option>
+                                <option value="2.0">⭐⭐ 2.0 - Regular</option>
+                                <option value="2.5">⭐⭐ 2.5 - Regular+</option>
+                                <option value="3.0">⭐⭐⭐ 3.0 - Bueno</option>
+                                <option value="3.5">⭐⭐⭐ 3.5 - Bueno+</option>
+                                <option value="4.0" selected>⭐⭐⭐⭐ 4.0 - Muy bueno</option>
+                                <option value="4.5">⭐⭐⭐⭐ 4.5 - Excelente</option>
+                                <option value="5.0">⭐⭐⭐⭐⭐ 5.0 - Perfecto</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productReviews">Número de Reseñas</label>
+                            <input type="number" id="productReviews" min="0" value="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productImage">Imagen del Producto</label>
+                            <div class="image-upload-container">
+                                <input type="file" id="productImage" accept="image/*" style="display: none;">
+                                <button type="button" class="image-upload-btn" onclick="document.getElementById('productImage').click()">
+                                    <i class="fas fa-upload"></i> Seleccionar Imagen
+                                </button>
+                                <div class="image-preview" id="imagePreview" style="display: none;">
+                                    <img id="previewImg" src="" alt="Vista previa" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                                    <button type="button" class="remove-image-btn" onclick="removeImagePreview()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <small class="form-help">
+                                    Formatos soportados: PNG, JPG, WEBP. Tamaño recomendado: 300x300px
+                                </small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productIcon">Emoji de Respaldo</label>
+                            <input type="text" id="productIcon" placeholder="🔨" maxlength="2">
+                            <small class="form-help">
+                                Se mostrará si la imagen no carga correctamente
+                            </small>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="productFeatured">
+                                Producto Destacado
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Descripción *</label>
+                        <textarea id="productDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> <span id="formSubmitText">Agregar Producto</span>
+                        </button>
+                        <button type="button" class="btn-secondary" id="cancelEdit">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tab: Gestionar Calificaciones -->
+            <div class="tab-content" id="tab-calificaciones">
+                <div class="rating-management">
+                    <h3><i class="fas fa-star"></i> Control de Calificaciones y Reseñas</h3>
+                    
+                    <div class="rating-filters">
+                        <input type="text" id="ratingSearchInput" placeholder="Buscar productos para calificar...">
+                        <select id="ratingCategoryFilter">
+                            <option value="">Todas las categorías</option>
+                            <option value="herramientas">Herramientas</option>
+                            <option value="materiales">Materiales</option>
+                            <option value="jardin">Jardín</option>
+                            <option value="pintura">Pintura</option>
+                            <option value="electrico">Eléctrico</option>
+                            <option value="plomeria">Plomería</option>
+                        </select>
+                        <select id="ratingLevelFilter">
+                            <option value="">Todas las calificaciones</option>
+                            <option value="low">⭐⭐ Bajas (1-2 estrellas)</option>
+                            <option value="medium">⭐⭐⭐ Medias (3 estrellas)</option>
+                            <option value="high">⭐⭐⭐⭐⭐ Altas (4-5 estrellas)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="rating-actions">
+                        <button class="btn-secondary" onclick="aplicarCalificacionMasiva()">
+                            <i class="fas fa-magic"></i> Calificación Masiva
+                        </button>
+                        <button class="btn-secondary" onclick="simularReseñasAleatorias()">
+                            <i class="fas fa-dice"></i> Generar Reseñas Aleatorias
+                        </button>
+                        <button class="btn-secondary" onclick="resetearCalificaciones()">
+                            <i class="fas fa-undo"></i> Resetear Calificaciones
+                        </button>
+                    </div>
+                    
+                    <div class="ratings-table-container">
+                        <table class="ratings-table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Calificación Actual</th>
+                                    <th>Reseñas</th>
+                                    <th>Nueva Calificación</th>
+                                    <th>Nuevas Reseñas</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ratingsTableBody">
+                                <!-- Las calificaciones se cargarán dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Estadísticas -->
+            <div class="tab-content" id="tab-estadisticas">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Productos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="featuredProducts">0</h3>
+                            <p>Productos Destacados</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalStock">0</h3>
+                            <p>Stock Total</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="averagePrice">$0</h3>
+                            <p>Precio Promedio</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="categories-stats">
+                    <h3>Productos por Categoría</h3>
+                    <div class="category-stats" id="categoryStats">
+                        <!-- Las estadísticas se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="confirmation-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 id="confirmationTitle">¿Confirmar acción?</h3>
+            <p id="confirmationMessage">Esta acción no se puede deshacer.</p>
+            <div class="confirmation-actions">
+                <button class="btn-primary" id="confirmAction">Confirmar</button>
+                <button class="btn-secondary" id="cancelAction">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="imagenes/logo-mathy.png" alt="Distribuciones Mathy" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             style="height: 35px; width: auto; object-fit: contain;">
+                        <div class="logo-fallback" style="display: none;">
+                            <i class="fas fa-tools"></i>
+                            <span>Distribuciones Mathy</span>
+                        </div>
+                    </div>
+                    <p>Tu distribuidor de confianza desde hace más de 20 años. Calidad garantizada en todos nuestros productos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#">Herramientas</a></li>
+                        <li><a href="#">Materiales</a></li>
+                        <li><a href="#">Jardín</a></li>
+                        <li><a href="#">Pintura</a></li>
+                        <li><a href="#">Eléctrico</a></li>
+                        <li><a href="#">Plomería</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Garantías</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Calle Principal, Colombia</p>
+                        <p><i class="fas fa-phone"></i> 304 675 1224</p>
+                        <p><i class="fas fa-envelope"></i> info@distribucionesmathy.com</p>
+                        <p><i class="fas fa-clock"></i> Lun - Sáb: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Script para manejo de imágenes en el admin -->
+            <script>
+                // Función para manejar la vista previa de imágenes
+                function setupImageUpload() {
+                    const imageInput = document.getElementById('productImage');
+                    const imagePreview = document.getElementById('imagePreview');
+                    const previewImg = document.getElementById('previewImg');
+
+                    if (imageInput) {
+                        imageInput.addEventListener('change', function(e) {
+                            const file = e.target.files[0];
+                            if (file) {
+                                // Validar que sea una imagen
+                                if (!file.type.startsWith('image/')) {
+                                    alert('Por favor selecciona un archivo de imagen válido.');
+                                    return;
+                                }
+
+                                // Validar tamaño (máximo 5MB)
+                                if (file.size > 5 * 1024 * 1024) {
+                                    alert('La imagen es demasiado grande. Máximo 5MB.');
+                                    return;
+                                }
+
+                                const reader = new FileReader();
+                                reader.onload = function(e) {
+                                    previewImg.src = e.target.result;
+                                    imagePreview.style.display = 'flex';
+                                };
+                                reader.readAsDataURL(file);
+                            }
+                        });
+                    }
+                }
+
+                // Función para remover la imagen seleccionada
+                function removeImagePreview() {
+                    const imageInput = document.getElementById('productImage');
+                    const imagePreview = document.getElementById('imagePreview');
+                    
+                    imageInput.value = '';
+                    imagePreview.style.display = 'none';
+                }
+
+                // Inicializar cuando se abra el panel admin
+                document.addEventListener('DOMContentLoaded', function() {
+                    setupImageUpload();
+                    
+                    // Función de prueba rápida (actualizada)
+                    window.pruebaRapida = function() {
+                        console.log('🧪 Iniciando prueba rápida...');
+                        
+                        // Abrir panel admin
+                        const adminBtn = document.getElementById('adminBtn');
+                        if (adminBtn) adminBtn.click();
+                        
+                        setTimeout(() => {
+                            // Ir a pestaña agregar
+                            const tabAgregar = document.querySelector('[data-tab="agregar"]');
+                            if (tabAgregar) tabAgregar.click();
+                            
+                            setTimeout(() => {
+                                // Usar la función de prueba simple
+                                if (window.testAgregarProductoSimple) {
+                                    window.testAgregarProductoSimple();
+                                } else {
+                                    console.error('❌ Función de prueba no disponible');
+                                }
+                            }, 500);
+                        }, 500);
+                    };
+                    
+                    // Función de prueba manual
+                    window.pruebaManual = function() {
+                        console.log('🖱️ Iniciando prueba manual...');
+                        
+                        // Llenar formulario con datos válidos
+                        document.getElementById('productName').value = 'Prueba Manual ' + Date.now();
+                        document.getElementById('productCategory').value = 'herramientas';
+                        document.getElementById('productPrice').value = '15.99';
+                        document.getElementById('productDescription').value = 'Producto creado manualmente para prueba';
+                        document.getElementById('productIcon').value = '🔧';
+                        document.getElementById('productStock').value = '8';
+                        document.getElementById('productRating').value = '4.2';
+                        document.getElementById('productReviews').value = '3';
+                        
+                        console.log('📝 Formulario llenado. Ahora haz click en "Agregar Producto"');
+                        
+                        // Resaltar el botón
+                        const submitBtn = document.querySelector('#productForm button[type="submit"]');
+                        if (submitBtn) {
+                            submitBtn.style.animation = 'pulse 1s infinite';
+                            submitBtn.style.boxShadow = '0 0 0 4px rgba(231, 76, 60, 0.3)';
+                        }
+                    };
+                    
+                    console.log('✅ Sistema de prueba cargado. Ejecuta pruebaRapida() en la consola.');
+                });
+            </script>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Distribuciones Mathy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Producto agregado al carrito</span>
+        </div>
+    </div>
+
+    <script src="datos-productos.js"></script>
+    <script src="utilidades.js"></script>
+    <script src="manejo-carrito.js"></script>
+    <script src="mostrar-productos.js"></script>
+    <script src="panel-admin.js"></script>
+    <script src="aplicacion-principal.js"></script>
+</body>
+</html>

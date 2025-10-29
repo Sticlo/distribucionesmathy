@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Imágenes Placeholder</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .preview { margin: 20px 0; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        button { padding: 10px 20px; margin: 5px; background: #007cba; color: white; border: none; cursor: pointer; }
+        button:hover { background: #005a87; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Generador de Imágenes para Ferretería</h1>
+    <p>Este generador crea imágenes placeholder para los productos de la ferretería</p>
+    
+    <button onclick="generarTodasLasImagenes()">Generar Todas las Imágenes</button>
+    <button onclick="limpiarCanvas()">Limpiar</button>
+    
+    <div id="canvasContainer" class="grid"></div>
+
+    <script>
+        const productos = [
+            { id: 1, nombre: "Taladro Eléctrico", color: "#FF6B6B", emoji: "🔨" },
+            { id: 2, nombre: "Martillo Carpintero", color: "#4ECDC4", emoji: "🔨" },
+            { id: 3, nombre: "Destornilladores", color: "#45B7D1", emoji: "🪛" },
+            { id: 4, nombre: "Sierra Circular", color: "#96CEB4", emoji: "⚙️" },
+            { id: 5, nombre: "Llave Inglesa", color: "#FFEAA7", emoji: "🔧" },
+            { id: 6, nombre: "Nivel Burbuja", color: "#DDA0DD", emoji: "📏" },
+            { id: 7, nombre: "Cemento Portland", color: "#A0A0A0", emoji: "🏗️" },
+            { id: 8, nombre: "Ladrillos Rojos", color: "#CD853F", emoji: "🧱" },
+            { id: 9, nombre: "Arena Construcción", color: "#F4A460", emoji: "🏖️" },
+            { id: 10, nombre: "Tubería PVC", color: "#87CEEB", emoji: "🚿" },
+            { id: 11, nombre: "Interruptor Simple", color: "#FFD700", emoji: "💡" },
+            { id: 12, nombre: "Cable Eléctrico", color: "#FF4500", emoji: "⚡" },
+            { id: 13, nombre: "Tomacorriente", color: "#32CD32", emoji: "🔌" },
+            { id: 14, nombre: "Bombilla LED", color: "#FFFF99", emoji: "💡" },
+            { id: 15, nombre: "Tornillos Acero", color: "#C0C0C0", emoji: "🔩" },
+            { id: 16, nombre: "Tuercas Hexagonales", color: "#808080", emoji: "⚙️" },
+            { id: 17, nombre: "Clavos", color: "#696969", emoji: "📌" },
+            { id: 18, nombre: "Arandelas", color: "#A9A9A9", emoji: "⭕" },
+            { id: 19, nombre: "Pintura Blanca", color: "#F8F8FF", emoji: "🎨" },
+            { id: 20, nombre: "Brocha Profesional", color: "#8B4513", emoji: "🖌️" }
+        ];
+
+        function generarImagen(producto) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 300;
+            canvas.height = 300;
+            const ctx = canvas.getContext('2d');
+
+            // Fondo con gradiente
+            const gradient = ctx.createLinearGradient(0, 0, 300, 300);
+            gradient.addColorStop(0, producto.color);
+            gradient.addColorStop(1, adjustBrightness(producto.color, -20));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 300, 300);
+
+            // Borde
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(0, 0, 300, 300);
+
+            // Emoji principal (grande)
+            ctx.font = '120px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#333';
+            ctx.fillText(producto.emoji, 150, 130);
+
+            // Nombre del producto
+            ctx.font = 'bold 18px Arial';
+            ctx.fillStyle = '#333';
+            ctx.fillText(producto.nombre, 150, 220);
+
+            // Logo de ferretería
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#666';
+            ctx.fillText('🏪 FerreTech', 150, 260);
+
+            // ID del producto
+            ctx.font = '12px Arial';
+            ctx.fillStyle = '#999';
+            ctx.fillText(`ID: ${producto.id}`, 150, 280);
+
+            return canvas;
+        }
+
+        function adjustBrightness(hex, percent) {
+            const num = parseInt(hex.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        function generarTodasLasImagenes() {
+            const container = document.getElementById('canvasContainer');
+            container.innerHTML = '';
+
+            productos.forEach(producto => {
+                const canvas = generarImagen(producto);
+                
+                // Crear contenedor para cada imagen
+                const div = document.createElement('div');
+                div.style.textAlign = 'center';
+                div.appendChild(canvas);
+                
+                // Botón de descarga
+                const downloadBtn = document.createElement('button');
+                downloadBtn.textContent = `Descargar ${producto.id}`;
+                downloadBtn.onclick = () => descargarImagen(canvas, `producto-${producto.id}.png`);
+                div.appendChild(downloadBtn);
+                
+                container.appendChild(div);
+            });
+        }
+
+        function descargarImagen(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function limpiarCanvas() {
+            document.getElementById('canvasContainer').innerHTML = '';
+        }
+
+        // Generar automáticamente al cargar
+        window.onload = generarTodasLasImagenes;
+    </script>
+</body>
+</html>

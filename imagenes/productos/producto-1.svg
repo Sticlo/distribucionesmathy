@@ -1,0 +1,15 @@
+<!-- SVG para Taladro Eléctrico -->
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#CC5555;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#grad1)"/>
+  <rect x="0" y="0" width="300" height="300" stroke="#333" stroke-width="3" fill="none"/>
+  <text x="150" y="130" text-anchor="middle" font-size="120" fill="#333">🔨</text>
+  <text x="150" y="220" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Taladro Eléctrico</text>
+  <text x="150" y="260" text-anchor="middle" font-size="16" fill="#666">🏪 FerreTech</text>
+  <text x="150" y="280" text-anchor="middle" font-size="12" fill="#999">ID: 1</text>
+</svg>
